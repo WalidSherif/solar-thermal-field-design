@@ -151,6 +151,9 @@ L_x(\mathbf{x})\le L_{x,max}, \quad L_y(\mathbf{x}) &\le L_{y,max}
 \end{aligned}
 ```
 
+The constraints represent, in this order, the heat load, the limits of the collector for flow, temperature and pressure, the velocity in
+the main pipe, and the size of the available land.
+
 The search space is finite, and every combination is evaluated. In the base case, 112,710 fields are calculated and 19,814 of them are
 feasible. The result is therefore the global optimum of the discretized problem and does not depend on a starting point.
 
@@ -185,6 +188,7 @@ CRF = \frac{i}{1-(1+i)^{-n_y}}
 | $`L_x,\ L_y`$ | sides of the plot | $`CRF`$ | capital recovery factor |
 | $`\dot m`$ | flow of one string | $`Re`$ | Reynolds number |
 | $`n`$ | day of the year | $`\mathcal{X}`$ | search space |
+| $`n_r`$ | strings in one row | $`Q_{year},\ Q_{demand}`$ | solar heat used and heat demand of one year |
 
 ## 4. Validation
 
