@@ -1,0 +1,14 @@
+# Steel pipe, schedule 40 (ASME B36.10). Price = pipe + insulation, EGP/m, ASSUMED Dec 2026 (laying: installation_fraction in inputs.ini)
+DN,inner_mm,outer_mm,price_per_m
+15,15.8,21.3,300
+20,20.9,26.7,350
+25,26.6,33.4,450
+32,35.1,42.2,600
+40,40.9,48.3,700
+50,52.5,60.3,950
+65,62.7,73.0,1250
+80,77.9,88.9,1600
+100,102.3,114.3,2200
+125,128.2,141.3,2900
+150,154.1,168.3,3600
+200,202.7,219.1,5200

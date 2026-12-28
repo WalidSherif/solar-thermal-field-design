@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Thermal Field Design</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='23' cy='8' r='5' fill='%23f47230'/%3E%3Cpath d='M3 27 16 12l5 4L10 29z' fill='%231f3a5f'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="24" cy="8" r="4.5"/><path d="M3 27 15 11l6 4L10 29z"/></svg>
+  <h1>Solar Thermal Field Design</h1>
+  <p id="case"></p>
+  <button id="save">Save results</button>
+</header>
+
+<nav role="tablist" aria-label="Pages">
+  <button role="tab" data-page="field" aria-selected="true">Field layout</button>
+  <button role="tab" data-page="summary" aria-selected="false">Design summary</button>
+  <button role="tab" data-page="year" aria-selected="false">Annual performance</button>
+  <button role="tab" data-page="alternatives" aria-selected="false">Alternatives</button>
+  <button role="tab" data-page="drawings" aria-selected="false">Drawings</button>
+  <button role="tab" data-page="study" aria-selected="false">Parametric study</button>
+  <button role="tab" data-page="checks" aria-selected="false">Validation</button>
+  <button role="tab" data-page="all" aria-selected="false">Input data</button>
+</nav>
+
+<aside aria-label="Design inputs">
+  <div class="mode" role="radiogroup" aria-label="Task">
+    <button role="radio" data-mode="new" aria-checked="true">New field</button>
+    <button role="radio" data-mode="existing" aria-checked="false">Existing field</button>
+  </div>
+  <form id="form" autocomplete="off"></form>
+  <button id="reset" type="button" disabled>Restore the base case</button>
+</aside>
+
+<main>
+  <section id="field" class="page">
+    <div class="tools">
+      <div class="switch cameras" role="group" aria-label="View">
+        <button data-look="overview" aria-pressed="true">Perspective</button>
+        <button data-look="plan" aria-pressed="false">Plan</button>
+        <button data-look="front" aria-pressed="false">South elevation</button>
+        <button data-look="shading" aria-pressed="false">Row spacing</button>
+      </div>
+      <label class="layer"><input type="checkbox" id="heat" checked> Water temperature</label>
+      <label class="layer"><input type="checkbox" id="labels" checked> Dimensions</label>
+      <p id="showing" hidden><span></span> <button type="button">Return to the selected design</button></p>
+      <p id="turn">Grid 10 m. Drag to rotate</p>
+    </div>
+    <div class="view">
+      <canvas id="gl"></canvas>
+      <canvas id="overlay" tabindex="0" aria-label="3D view of the collector field. Drag or use the arrow keys to rotate it, plus and minus to zoom."></canvas>
+      <p id="no3d" hidden>This computer cannot show the 3D view because WebGL 2 is missing. The field layout is on the page Drawings.</p>
+    </div>
+    <div class="sunbar">
+      <button id="play">Run day</button>
+      <select id="sunday" aria-label="Day"></select>
+      <input id="hour" type="range" min="5" max="19" step="0.1" value="10" aria-label="Solar time">
+      <dl id="sunread"></dl>
+    </div>
+    <div id="string" class="string"></div>
+    <div id="results" class="results"></div>
+  </section>
+
+  <section id="summary" class="page" hidden>
+    <div class="pagehead"><h2>Design summary</h2><p id="summaryline"></p><button id="print" type="button">Print</button></div>
+    <div id="sheet" class="scroll"></div>
+  </section>
+
+  <section id="year" class="page" hidden>
+    <div class="pagehead">
+      <h2>Annual performance</h2>
+      <label class="key a">Mean day of <select id="monthA"></select></label>
+      <label class="key b">Mean day of <select id="monthB"></select></label>
+      <p id="yearline"></p>
+    </div>
+    <div class="charts">
+      <div id="cG" class="chart"></div><div id="cT" class="chart"></div>
+      <div id="cO" class="chart"></div><div id="cE" class="chart"></div>
+      <div id="cA" class="chart"></div><div id="cB" class="chart"></div>
+      <div id="cY" class="chart"></div>
+      <div id="balance"></div>
+    </div>
+    <p class="legend"><i class="used"></i>Solar heat used <i class="unmet"></i>Unmet demand <i class="surplus"></i>Surplus heat</p>
+  </section>
+
+  <section id="alternatives" class="page" hidden>
+    <div class="pagehead"><h2>Comparison of arrangements</h2><p>The feasible field with the lowest annual cost is selected. Click a row to show that field in 3D.</p></div>
+    <div id="table" class="scroll"></div>
+  </section>
+
+  <section id="drawings" class="page gallery" hidden><div class="list" role="listbox" aria-label="Drawings"></div><figure></figure></section>
+  <section id="study" class="page gallery" hidden>
+    <div class="list" role="listbox" aria-label="Studies"></div><figure></figure>
+    <div class="start"><h2>Parametric study</h2>
+      <p>The field is optimized again for every value in the groups “Parametric study” and “Combined study and sensitivity” of the input data. All other inputs keep their present values. The study takes about 20 seconds.</p>
+      <button id="run" class="main">Run study</button><progress id="bar" max="1" value="0" hidden></progress><p id="step"></p></div>
+  </section>
+  <section id="checks" class="page" hidden><div class="pagehead"><h2>Validation of the program</h2><p id="checkline"></p></div><div id="checktable" class="scroll"></div></section>
+  <section id="all" class="page" hidden>
+    <div class="pagehead"><h2>Input data</h2><p>Changes apply to this session. The file inputs.ini is not altered.</p><input id="find" type="search" placeholder="Search inputs" aria-label="Search inputs"></div>
+    <div id="groups" class="scroll"></div>
+  </section>
+</main>
+
+<footer>
+  <p id="status" role="status"></p>
+  <button id="notes" type="button" hidden></button>
+  <p id="modified"></p>
+  <p id="source"></p>
+  <p id="took"></p>
+</footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
